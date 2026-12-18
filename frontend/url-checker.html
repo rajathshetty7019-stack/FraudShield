@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>URL Checker | FraudShield</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <h2>URL Checker</h2>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <i data-lucide="shield-check"></i>
+
+                <span>Website Security</span>
+
+            </div>
+
+        </header>
+
+        <div class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h1>URL Security Checker</h1>
+
+                    <p>
+                        Identify potential phishing links
+                        and suspicious websites.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="message-box"
+                 id="urlError"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <!-- URL input -->
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h3>Website URL Analysis</h3>
+
+                        <p>
+                            Enter a website URL to evaluate
+                            potential security risks.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <form id="urlForm">
+
+                    <div class="url-input-group">
+
+                        <i data-lucide="link"></i>
+
+                        <input type="text"
+                               id="urlInput"
+                               placeholder="https://example.com"
+                               aria-label="Website URL"
+                               maxlength="2048"
+                               required>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary url-analyze-btn"
+                            id="analyzeUrlButton">
+
+                        <i data-lucide="scan-line"></i>
+
+                        Analyze URL
+
+                    </button>
+
+                </form>
+
+                <div class="url-examples">
+
+                    <button class="example-btn"
+                            data-url="https://www.google.com">
+
+                        Low Risk Example
+
+                    </button>
+
+                    <button class="example-btn"
+                            data-url="http://192.0.2.1">
+
+                        Medium Risk Example
+
+                    </button>
+
+                    <button class="example-btn"
+                            data-url="http://verify-bank-login.example">
+
+                        High Risk Example
+
+                    </button>
+
+                </div>
+
+                <div class="info-panel">
+
+                    <i data-lucide="info"></i>
+
+                    <div>
+
+                        <strong>How it works</strong>
+
+                        <p>
+                            FraudShield examines URL structure,
+                            suspicious keywords, connection scheme,
+                            domain characteristics and other
+                            potential phishing indicators.
+                        </p>
+
+                        <p>
+                            Analysis is rule-based and does not
+                            visit the submitted website.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Loading -->
+
+            <section class="panel analysis-loading"
+                     id="urlLoading"
+                     hidden>
+
+                <div class="spinner"></div>
+
+                <h3>Analyzing URL...</h3>
+
+                <p>Evaluating security indicators.</p>
+
+            </section>
+
+            <!-- Results -->
+
+            <section class="url-result"
+                     id="urlResult"
+                     hidden>
+
+                <div class="panel">
+
+                    <div class="risk-heading">
+
+                        <p>Security Risk Assessment</p>
+
+                        <h2 id="riskLevel"></h2>
+
+                    </div>
+
+                    <!-- Risk meter -->
+
+                    <div class="risk-meter">
+
+                        <svg viewBox="0 0 300 160">
+
+                            <path
+                                d="M30 140 A120 120 0 0 1 79.47 42.92"
+                                fill="none"
+                                stroke="#34d399"
+                                stroke-width="16"/>
+
+                            <path
+                                d="M79.47 42.92 A120 120 0 0 1 187.08 25.87"
+                                fill="none"
+                                stroke="#fbbf24"
+                                stroke-width="16"/>
+
+                            <path
+                                d="M187.08 25.87 A120 120 0 0 1 270 140"
+                                fill="none"
+                                stroke="#f87171"
+                                stroke-width="16"/>
+
+                            <g id="riskNeedle"
+                               class="risk-needle">
+
+                                <line x1="150"
+                                      y1="140"
+                                      x2="55"
+                                      y2="140"
+                                      stroke="#f1f5f9"
+                                      stroke-width="5"
+                                      stroke-linecap="round"/>
+
+                            </g>
+
+                            <circle cx="150"
+                                    cy="140"
+                                    r="8"
+                                    fill="#f1f5f9"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="risk-score"
+                         id="riskScore">0/100</div>
+
+                    <div class="risk-caption">
+                        Heuristic Security Risk Score
+                    </div>
+
+                    <!-- Website details -->
+
+                    <div class="url-details">
+
+                        <div class="url-detail-row">
+
+                            <span>Analyzed URL</span>
+
+                            <span id="checkedUrl"></span>
+
+                        </div>
+
+                        <div class="url-detail-row">
+
+                            <span>Domain</span>
+
+                            <span id="checkedDomain"></span>
+
+                        </div>
+
+                        <div class="url-detail-row">
+
+                            <span>Connection Scheme</span>
+
+                            <span id="connectionType"></span>
+
+                        </div>
+
+                        <div class="url-detail-row">
+
+                            <span>Analysis Method</span>
+
+                            <span>Rule-Based Analysis</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Security checks -->
+
+                <div class="security-grid">
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <h3 class="text-yellow">
+                                Security Warnings
+                            </h3>
+
+                        </div>
+
+                        <div id="warningList"></div>
+
+                    </div>
+
+                    <div class="panel">
+
+                        <div class="panel-heading">
+
+                            <h3 class="text-green">
+                                Passed Security Checks
+                            </h3>
+
+                        </div>
+
+                        <div id="passedList"></div>
+
+                    </div>
+
+                </div>
+
+                <!-- Recommendation -->
+
+                <div class="panel recommendation-panel">
+
+                    <div class="panel-heading">
+
+                        <h3>Security Recommendation</h3>
+
+                    </div>
+
+                    <p id="recommendation"></p>
+
+                </div>
+
+                <div class="info-panel">
+
+                    <i data-lucide="shield-alert"></i>
+
+                    <div>
+
+                        <strong>Important Notice</strong>
+
+                        <p>
+                            A low risk score does not guarantee
+                            that a website is safe. Always verify
+                            websites independently before sharing
+                            personal or financial information.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+
+                FraudShield &copy; 2026 |
+                Financial Fraud Detection Using Deep Learning
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/url-checker.js"></script>
+
+</body>
+
+</html>

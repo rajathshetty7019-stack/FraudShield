@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Detect Fraud | FraudShield</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <h2>Detect Fraud</h2>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <i data-lucide="shield-check"></i>
+
+                <span>AI Transaction Analysis</span>
+
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h1>AI Fraud Detection</h1>
+
+                    <p>
+                        Upload financial transaction data
+                        and identify potential fraud using
+                        deep learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="message-box"
+                 id="uploadError"
+                 role="alert"
+                 hidden>
+            </div>
+
+
+            <!-- Upload panel -->
+
+            <section class="panel upload-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h3>Upload Transaction Dataset</h3>
+
+                        <p>
+                            Automatic feature extraction
+                            and bulk transaction analysis
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="upload-zone" id="dropZone">
+
+                    <div class="upload-icon">
+
+                        <i data-lucide="cloud-upload"></i>
+
+                    </div>
+
+                    <h3>Drag & Drop Your CSV File</h3>
+
+                    <p>
+                        Or browse files from your device
+                    </p>
+
+                    <input type="file"
+                           id="csvFile"
+                           accept=".csv"
+                           hidden>
+
+                    <button class="btn btn-primary"
+                            id="chooseFile">
+
+                        <i data-lucide="folder-open"></i>
+
+                        Choose CSV File
+
+                    </button>
+
+                    <div class="upload-hint">
+
+                        Supported format: CSV |
+                        Maximum size: 200 MB
+
+                    </div>
+
+                </div>
+
+
+                <!-- Selected file -->
+
+                <div class="selected-file"
+                     id="selectedFile"
+                     hidden>
+
+                    <div class="file-icon">
+
+                        <i data-lucide="file-spreadsheet"></i>
+
+                    </div>
+
+                    <div class="file-details">
+
+                        <h4 id="fileName"></h4>
+
+                        <p id="fileSize"></p>
+
+                    </div>
+
+                    <button class="remove-file"
+                            id="removeFile"
+                            aria-label="Remove file">
+
+                        <i data-lucide="x"></i>
+
+                    </button>
+
+                </div>
+
+
+                <button class="btn btn-primary analyze-button"
+                        id="analyzeButton"
+                        disabled>
+
+                    <i data-lucide="scan-line"></i>
+
+                    Analyze Transactions
+
+                </button>
+
+
+                <div class="info-panel">
+
+                    <i data-lucide="info"></i>
+
+                    <div>
+
+                        <strong>
+                            Supported Transaction Format
+                        </strong>
+
+                        <p>
+                            Your CSV file must contain the
+                            following model features:
+                        </p>
+
+                        <p class="feature-format">
+                            Time, V1, V2, ... V28, Amount
+                        </p>
+
+                        <p>
+                            The Class column is optional.
+                            Features are automatically extracted
+                            and normalized before prediction.
+                            No manual entry is required.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Loading animation -->
+
+            <section class="panel analysis-loading"
+                     id="loadingPanel"
+                     hidden>
+
+                <div class="spinner"></div>
+
+                <h3>Analyzing Transactions...</h3>
+
+                <p>
+                    Please wait while the deep learning
+                    model processes your dataset.
+                </p>
+
+            </section>
+
+
+            <!-- Analysis results -->
+
+            <section class="result-section"
+                     id="resultSection"
+                     hidden>
+
+                <div class="success-message"
+                     id="successMessage"
+                     role="status">
+                </div>
+
+                <div class="section-heading">
+
+                    <h2>Analysis Results</h2>
+
+                    <p>
+                        AI-generated transaction predictions
+                    </p>
+
+                </div>
+
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon icon-blue">
+
+                            <i data-lucide="layers"></i>
+
+                        </div>
+
+                        <div class="stat-label">
+                            Analyzed Transactions
+                        </div>
+
+                        <div class="stat-value"
+                             id="resultTotal">0</div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon icon-green">
+
+                            <i data-lucide="shield-check"></i>
+
+                        </div>
+
+                        <div class="stat-label">
+                            Genuine Transactions
+                        </div>
+
+                        <div class="stat-value text-green"
+                             id="resultGenuine">0</div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon icon-red">
+
+                            <i data-lucide="shield-alert"></i>
+
+                        </div>
+
+                        <div class="stat-label">
+                            Flagged Fraud
+                        </div>
+
+                        <div class="stat-value text-red"
+                             id="resultFraud">0</div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon icon-yellow">
+
+                            <i data-lucide="activity"></i>
+
+                        </div>
+
+                        <div class="stat-label">
+                            Predicted Fraud Rate
+                        </div>
+
+                        <div class="stat-value text-yellow"
+                             id="resultRate">0%</div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel result-summary">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <h3>Detection Summary</h3>
+
+                            <p>
+                                Classification distribution
+                                for the uploaded dataset
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container result-chart">
+
+                        <canvas id="resultChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Prediction table -->
+
+                <div class="panel recent-panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <h3>Transaction Predictions</h3>
+
+                            <p id="resultTableNote"></p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="table-wrapper">
+
+                        <table class="data-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Transaction</th>
+                                    <th>Amount</th>
+                                    <th>Fraud Score</th>
+                                    <th>Prediction</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="resultTable"></tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="result-actions">
+
+                        <a href="dashboard.html"
+                           class="btn btn-primary">
+
+                            <i data-lucide="layout-dashboard"></i>
+
+                            View Dashboard
+
+                        </a>
+
+                        <a href="history.html"
+                           class="btn btn-outline">
+
+                            <i data-lucide="history"></i>
+
+                            Transaction History
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer class="footer">
+
+                FraudShield &copy; 2026 |
+                Financial Fraud Detection Using Deep Learning
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="js/common.js"></script>
+
+    <script src="js/detect.js"></script>
+
+</body>
+
+</html>

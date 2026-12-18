@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Transaction History | FraudShield</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <h2>Transaction History</h2>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <i data-lucide="database"></i>
+
+                <span>Transaction Records</span>
+
+            </div>
+
+        </header>
+
+        <div class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h1>Transaction History</h1>
+
+                    <p>
+                        Review, search and export
+                        AI-analyzed financial transactions.
+                    </p>
+
+                </div>
+
+                <button class="btn btn-outline"
+                        id="refreshHistory">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                    Refresh
+
+                </button>
+
+            </div>
+
+            <div class="message-box"
+                 id="historyError"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <!-- Statistics -->
+
+            <section class="stats-grid history-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-blue">
+                        <i data-lucide="database"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Total Records
+                    </div>
+
+                    <div class="stat-value"
+                         id="historyTotal">--</div>
+
+                    <div class="stat-note">
+                        Stored transaction predictions
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-green">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Genuine Transactions
+                    </div>
+
+                    <div class="stat-value text-green"
+                         id="historyGenuine">--</div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-red">
+                        <i data-lucide="shield-alert"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Flagged Fraud
+                    </div>
+
+                    <div class="stat-value text-red"
+                         id="historyFraud">--</div>
+
+                </div>
+
+            </section>
+
+            <!-- Transaction records -->
+
+            <section class="panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h3>Transaction Records</h3>
+
+                        <p>
+                            Browse previous fraud detection results.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="history-toolbar">
+
+                    <div class="search-box">
+
+                        <i data-lucide="search"></i>
+
+                        <input type="search"
+                               id="searchInput"
+                               aria-label="Search transactions"
+                               placeholder="Search ID or amount...">
+
+                    </div>
+
+                    <select class="filter-select"
+                            id="predictionFilter"
+                            aria-label="Filter predictions">
+
+                        <option value="all">
+                            All Predictions
+                        </option>
+
+                        <option value="0">
+                            Genuine Only
+                        </option>
+
+                        <option value="1">
+                            Fraud Only
+                        </option>
+
+                    </select>
+
+                    <select class="filter-select"
+                            id="pageSize"
+                            aria-label="Records per page">
+
+                        <option value="10">10 per page</option>
+                        <option value="25">25 per page</option>
+                        <option value="50">50 per page</option>
+
+                    </select>
+
+                    <button class="btn btn-primary"
+                            id="exportButton">
+
+                        <i data-lucide="download"></i>
+
+                        Export CSV
+
+                    </button>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Transaction ID</th>
+                                <th>Amount</th>
+                                <th>Fraud Score</th>
+                                <th>Prediction</th>
+                                <th>Date & Time</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="historyTable">
+
+                            <tr>
+
+                                <td colspan="5"
+                                    class="empty-state">
+
+                                    Loading transactions...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="pagination">
+
+                    <div class="pagination-info"
+                         id="paginationInfo">
+                    </div>
+
+                    <div class="pagination-controls"
+                         id="paginationControls">
+                    </div>
+
+                </div>
+
+            </section>
+
+            <footer class="footer">
+
+                FraudShield &copy; 2026 |
+                Financial Fraud Detection Using Deep Learning
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/history.js"></script>
+
+</body>
+
+</html>

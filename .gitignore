@@ -1,0 +1,41 @@
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Large datasets and processed data
+ml/data/
+*.npy
+*.npz
+
+# Database files
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Backups
+backups/
+*.zip
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+Thumbs.db
+.DS_Store
+# Unused page
+frontend/about.html

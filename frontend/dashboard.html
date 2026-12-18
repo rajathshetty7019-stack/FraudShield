@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | FraudShield</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <h2>Dashboard</h2>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <i data-lucide="activity"></i>
+
+                <span>Transaction Monitoring</span>
+
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+
+                    <h1>Fraud Monitoring Dashboard</h1>
+
+                    <p>
+                        Monitor transaction activity and
+                        AI-powered fraud detection results.
+                    </p>
+
+                </div>
+
+                <button class="btn btn-outline"
+                        id="refreshButton">
+
+                    <i data-lucide="refresh-cw"></i>
+
+                    Refresh Data
+
+                </button>
+
+            </div>
+
+
+            <div class="message-box"
+                 id="dashboardError"
+                 role="alert"
+                 hidden>
+            </div>
+
+
+            <!-- Statistics cards -->
+
+            <section class="stats-grid dashboard-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-blue">
+                        <i data-lucide="layers"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Total Transactions
+                    </div>
+
+                    <div class="stat-value"
+                         id="totalTransactions">--</div>
+
+                    <div class="stat-note">
+                        All analyzed transactions
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-green">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Genuine Transactions
+                    </div>
+
+                    <div class="stat-value text-green"
+                         id="genuineTransactions">--</div>
+
+                    <div class="stat-note">
+                        Classified as genuine
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-red">
+                        <i data-lucide="shield-alert"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Flagged Transactions
+                    </div>
+
+                    <div class="stat-value text-red"
+                         id="fraudTransactions">--</div>
+
+                    <div class="stat-note">
+                        Potential fraudulent activity
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-yellow">
+                        <i data-lucide="activity"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Predicted Fraud Rate
+                    </div>
+
+                    <div class="stat-value text-yellow"
+                         id="fraudRate">--</div>
+
+                    <div class="stat-note">
+                        Percentage of flagged transactions
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Amount statistics -->
+
+            <section class="amount-grid">
+
+                <div class="stat-card amount-card">
+
+                    <div class="stat-icon icon-blue">
+                        <i data-lucide="wallet"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="stat-label">
+                            Total Transaction Amount
+                        </div>
+
+                        <div class="stat-value"
+                             id="totalAmount">--</div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card amount-card">
+
+                    <div class="stat-icon icon-red">
+                        <i data-lucide="triangle-alert"></i>
+                    </div>
+
+                    <div>
+
+                        <div class="stat-label">
+                            Flagged Transaction Amount
+                        </div>
+
+                        <div class="stat-value text-red"
+                             id="fraudAmount">--</div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Charts -->
+
+            <section class="chart-grid">
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <h3>Transaction Distribution</h3>
+
+                            <p>
+                                Genuine vs flagged transactions
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas id="distributionChart"></canvas>
+
+                    </div>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+
+                            <h3>Transaction Amount Analysis</h3>
+
+                            <p>
+                                Genuine and flagged transaction values
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="chart-container">
+
+                        <canvas id="amountChart"></canvas>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent transactions -->
+
+            <section class="panel recent-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+
+                        <h3>Recent Transactions</h3>
+
+                        <p>
+                            Latest AI prediction results
+                        </p>
+
+                    </div>
+
+                    <a href="history.html"
+                       class="btn btn-outline">
+
+                        View All
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+
+                <div class="table-wrapper">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Transaction ID</th>
+
+                                <th>Amount</th>
+
+                                <th>Fraud Score</th>
+
+                                <th>Prediction</th>
+
+                                <th>Date & Time</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="recentTransactions">
+
+                            <tr>
+
+                                <td colspan="5"
+                                    class="empty-state">
+
+                                    Loading transactions...
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <footer class="footer">
+
+                FraudShield &copy; 2026 |
+                Financial Fraud Detection Using Deep Learning
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="js/common.js"></script>
+
+    <script src="js/dashboard.js"></script>
+
+</body>
+
+</html>

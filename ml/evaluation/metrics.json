@@ -1,0 +1,18 @@
+{
+    "accuracy": 0.9995084499789336,
+    "precision": 0.8955223880597015,
+    "recall": 0.8108108108108109,
+    "f1_score": 0.851063829787234,
+    "roc_auc": 0.9690489589195274,
+    "average_precision": 0.7462605946243474,
+    "threshold": 0.9955157041549683,
+    "test_transactions": 42722,
+    "actual_fraud": 74,
+    "actual_genuine": 42648,
+    "predicted_fraud": 67,
+    "predicted_genuine": 42655,
+    "true_negative": 42641,
+    "false_positive": 7,
+    "false_negative": 14,
+    "true_positive": 60
+}

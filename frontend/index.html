@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FraudShield | AI Financial Security</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <h2>Overview</h2>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <i data-lucide="shield-check"></i>
+
+                <span>AI-Powered Financial Security</span>
+
+            </div>
+
+        </header>
+
+
+        <div class="page-content">
+
+            <!-- Hero section -->
+
+            <section class="hero">
+
+                <div class="hero-content">
+
+                    <div class="eyebrow">
+                        INTELLIGENT FRAUD DETECTION
+                    </div>
+
+                    <h1>
+                        Secure Every Transaction.
+                        <br>
+                        <span>
+                            Powered by Deep Learning.
+                        </span>
+                    </h1>
+
+                    <p>
+                        FraudShield is an intelligent financial
+                        fraud detection system that uses deep
+                        learning to analyze transactions,
+                        identify suspicious activities and
+                        support safer digital payments.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="detect.html"
+                           class="btn btn-primary">
+
+                            <i data-lucide="scan-line"></i>
+
+                            Detect Fraud
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </a>
+
+                        <a href="dashboard.html"
+                           class="btn btn-outline">
+
+                            <i data-lucide="layout-dashboard"></i>
+
+                            View Dashboard
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-visual">
+
+                    <svg viewBox="0 0 300 300"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <circle cx="150" cy="150" r="140"
+                                fill="none"
+                                stroke="#2dd4bf"
+                                stroke-opacity=".1"/>
+
+                        <circle cx="150" cy="150" r="118"
+                                fill="none"
+                                stroke="#2dd4bf"
+                                stroke-opacity=".25"
+                                stroke-dasharray="5 9"/>
+
+                        <circle cx="150" cy="150" r="95"
+                                fill="#2dd4bf"
+                                fill-opacity=".035"
+                                stroke="#2dd4bf"
+                                stroke-opacity=".2"/>
+
+                        <path
+                            d="M150 62 L220 92 V150
+                               Q220 212 150 244
+                               Q80 212 80 150 V92 Z"
+                            fill="#2dd4bf"
+                            fill-opacity=".08"
+                            stroke="#2dd4bf"
+                            stroke-width="3"/>
+
+                        <path
+                            d="M150 82 L201 104 V150
+                               Q201 194 150 221
+                               Q99 194 99 150 V104 Z"
+                            fill="none"
+                            stroke="#2dd4bf"
+                            stroke-opacity=".35"/>
+
+                        <path d="M118 150 L140 172 L184 126"
+                              fill="none"
+                              stroke="#2dd4bf"
+                              stroke-width="10"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+
+                        <circle cx="150" cy="10" r="4"
+                                fill="#2dd4bf"/>
+
+                        <circle cx="290" cy="150" r="4"
+                                fill="#2dd4bf"/>
+
+                        <circle cx="150" cy="290" r="4"
+                                fill="#2dd4bf"/>
+
+                        <circle cx="10" cy="150" r="4"
+                                fill="#2dd4bf"/>
+
+                    </svg>
+
+                </div>
+
+            </section>
+
+
+            <!-- Model statistics -->
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i data-lucide="target"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Model Accuracy
+                    </div>
+
+                    <div class="stat-value"
+                         id="homeAccuracy">--</div>
+
+                    <div class="stat-note">
+                        Held-out test dataset
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i data-lucide="database"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Total Dataset
+                    </div>
+
+                    <div class="stat-value">
+                        284,807
+                    </div>
+
+                    <div class="stat-note">
+                        Financial transactions
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Model Precision
+                    </div>
+
+                    <div class="stat-value"
+                         id="homePrecision">--</div>
+
+                    <div class="stat-note">
+                        Fraud classification precision
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">
+                        <i data-lucide="activity"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        ROC-AUC Score
+                    </div>
+
+                    <div class="stat-value"
+                         id="homeAuc">--</div>
+
+                    <div class="stat-note">
+                        Model discrimination ability
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Features -->
+
+            <div class="section-heading">
+
+                <h2>Powerful Security Features</h2>
+
+                <p>
+                    Intelligent tools for financial fraud
+                    analysis and transaction monitoring.
+                </p>
+
+            </div>
+
+
+            <section class="features-grid">
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+                        <i data-lucide="brain"></i>
+                    </div>
+
+                    <h3>AI Fraud Detection</h3>
+
+                    <p>
+                        Analyze financial transactions using
+                        a trained artificial neural network
+                        to identify potential fraud.
+                    </p>
+
+                    <a href="detect.html" class="feature-link">
+                        Start Detection
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+                        <i data-lucide="file-spreadsheet"></i>
+                    </div>
+
+                    <h3>Bulk CSV Analysis</h3>
+
+                    <p>
+                        Upload transaction datasets and
+                        automatically analyze multiple
+                        transactions without manual entry.
+                    </p>
+
+                    <a href="detect.html" class="feature-link">
+                        Upload Transactions
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+
+                    <h3>Live Analytics</h3>
+
+                    <p>
+                        Explore transaction statistics,
+                        predicted fraud rates and visual
+                        insights through the dashboard.
+                    </p>
+
+                    <a href="dashboard.html" class="feature-link">
+                        View Analytics
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+                        <i data-lucide="history"></i>
+                    </div>
+
+                    <h3>Transaction History</h3>
+
+                    <p>
+                        Review previous fraud predictions
+                        stored in a persistent SQLite
+                        database.
+                    </p>
+
+                    <a href="history.html" class="feature-link">
+                        View History
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+                        <i data-lucide="link"></i>
+                    </div>
+
+                    <h3>URL Security Checker</h3>
+
+                    <p>
+                        Examine suspicious website links
+                        for common phishing and security
+                        warning indicators.
+                    </p>
+
+                    <a href="url-checker.html"
+                       class="feature-link">
+
+                        Check URL
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">
+                        <i data-lucide="chart-column"></i>
+                    </div>
+
+                    <h3>Model Performance</h3>
+
+                    <p>
+                        Explore actual evaluation metrics,
+                        confusion matrices and deep
+                        learning performance graphs.
+                    </p>
+
+                    <a href="performance.html"
+                       class="feature-link">
+
+                        View Performance
+                        <i data-lucide="arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+            </section>
+
+
+            <!-- Workflow -->
+
+            <div class="section-heading">
+
+                <h2>How FraudShield Works</h2>
+
+                <p>
+                    From transaction data to intelligent
+                    fraud classification.
+                </p>
+
+            </div>
+
+
+            <section class="workflow">
+
+                <div class="workflow-step">
+
+                    <div class="step-number">01</div>
+
+                    <h3>Upload Data</h3>
+
+                    <p>
+                        Upload a supported transaction CSV file.
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <div class="step-number">02</div>
+
+                    <h3>Preprocessing</h3>
+
+                    <p>
+                        Extract and normalize transaction features.
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <div class="step-number">03</div>
+
+                    <h3>AI Prediction</h3>
+
+                    <p>
+                        Analyze transactions using the trained ANN.
+                    </p>
+
+                </div>
+
+
+                <div class="workflow-step">
+
+                    <div class="step-number">04</div>
+
+                    <h3>View Results</h3>
+
+                    <p>
+                        Review fraud predictions and analytics.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <footer class="footer">
+
+                FraudShield &copy; 2026 |
+                Financial Fraud Detection Using Deep Learning
+
+                <br>
+
+                Academic Mini Project
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="js/common.js"></script>
+
+</body>
+
+</html>

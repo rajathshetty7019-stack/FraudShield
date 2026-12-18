@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Model Performance | FraudShield</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <h2>Model Performance</h2>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <i data-lucide="activity"></i>
+                <span>Model Analytics</span>
+
+            </div>
+
+        </header>
+
+        <div class="page-content">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>Model Performance</h1>
+                    <p>
+                        Monitor fraud detection model
+                        accuracy and classification results.
+                    </p>
+                </div>
+
+                <button class="btn btn-outline"
+                        id="refreshPerformance">
+
+                    <i data-lucide="refresh-cw"></i>
+                    Refresh Metrics
+
+                </button>
+
+            </div>
+
+            <div class="message-box"
+                 id="performanceError"
+                 role="alert"
+                 hidden>
+            </div>
+
+            <!-- Performance Cards -->
+
+            <section class="stats-grid performance-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-green">
+                        <i data-lucide="target"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Model Accuracy
+                    </div>
+
+                    <div class="stat-value text-green"
+                         id="modelAccuracy">--</div>
+
+                    <div class="stat-note">
+                        Overall correct predictions
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-blue">
+                        <i data-lucide="shield-check"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Precision
+                    </div>
+
+                    <div class="stat-value"
+                         id="modelPrecision">--</div>
+
+                    <div class="stat-note">
+                        Correct fraud alerts
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-green">
+                        <i data-lucide="scan-line"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Recall
+                    </div>
+
+                    <div class="stat-value"
+                         id="modelRecall">--</div>
+
+                    <div class="stat-note">
+                        Fraud detection rate
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-blue">
+                        <i data-lucide="activity"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        F1 Score
+                    </div>
+
+                    <div class="stat-value"
+                         id="modelF1">--</div>
+
+                    <div class="stat-note">
+                        Precision and recall balance
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-blue">
+                        <i data-lucide="chart-no-axes-combined"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        ROC-AUC
+                    </div>
+
+                    <div class="stat-value"
+                         id="modelAuc">--</div>
+
+                    <div class="stat-note">
+                        Classification performance
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-green">
+                        <i data-lucide="database"></i>
+                    </div>
+
+                    <div class="stat-label">
+                        Test Transactions
+                    </div>
+
+                    <div class="stat-value"
+                         id="testTransactions">--</div>
+
+                    <div class="stat-note">
+                        Evaluated test records
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="performance-grid">
+
+                <!-- Classification Results -->
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Classification Results</h3>
+                            <p>Model prediction summary</p>
+                        </div>
+
+                    </div>
+
+                    <div class="matrix-grid">
+
+                        <div class="matrix-cell matrix-correct">
+
+                            <div class="matrix-number"
+                                 id="trueNegative">--</div>
+
+                            <div class="matrix-label">
+                                Correct Genuine
+                            </div>
+
+                        </div>
+
+                        <div class="matrix-cell matrix-incorrect">
+
+                            <div class="matrix-number"
+                                 id="falsePositive">--</div>
+
+                            <div class="matrix-label">
+                                False Alerts
+                            </div>
+
+                        </div>
+
+                        <div class="matrix-cell matrix-incorrect">
+
+                            <div class="matrix-number"
+                                 id="falseNegative">--</div>
+
+                            <div class="matrix-label">
+                                Missed Fraud
+                            </div>
+
+                        </div>
+
+                        <div class="matrix-cell matrix-correct">
+
+                            <div class="matrix-number"
+                                 id="truePositive">--</div>
+
+                            <div class="matrix-label">
+                                Detected Fraud
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Model Status -->
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+
+                        <div>
+                            <h3>Model Status</h3>
+                            <p>Current model configuration</p>
+                        </div>
+
+                    </div>
+
+                    <div class="model-detail-row">
+                        <span>Metrics Status</span>
+
+                        <strong id="modelStatus">
+                            Checking...
+                        </strong>
+                    </div>
+
+                    <div class="model-detail-row">
+                        <span>Detection Engine</span>
+                        <strong>Deep Learning ANN</strong>
+                    </div>
+
+                    <div class="model-detail-row">
+                        <span>Decision Threshold</span>
+                        <strong id="modelThreshold">--</strong>
+                    </div>
+
+                    <div class="model-detail-row">
+                        <span>Actual Fraud Records</span>
+                        <strong id="actualFraud">--</strong>
+                    </div>
+
+                    <div class="model-detail-row">
+                        <span>Actual Genuine Records</span>
+                        <strong id="actualGenuine">--</strong>
+                    </div>
+
+                    <div class="model-detail-row">
+                        <span>Average Precision</span>
+                        <strong id="averagePrecision">--</strong>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <p class="performance-note">
+                Performance metrics are based on the held-out
+                test dataset, not live uploaded transactions.
+            </p>
+
+            <footer class="footer">
+                FraudShield &copy; 2026 |
+                AI Financial Security
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/performance.js"></script>
+
+</body>
+
+</html>
